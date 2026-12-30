@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מעקב יומי — סדר היום הפומבי של ראש הממשלה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f7;
+      --text: #0f172a;
+      --text-muted: #526074;
+      --border: #dfe5ee;
+      --accent: #1d4ed8;
+      --accent-soft: #e8efff;
+      --official-bg: #e6f6ef;
+      --official-text: #047857;
+      --media-bg: #eef2ff;
+      --media-text: #3730a3;
+      --warn-bg: #fff8e6;
+      --warn-border: #f2d28b;
+      --warn-text: #7a5400;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1b2742;
+      --text: #f1f5f9;
+      --text-muted: #9aa8bf;
+      --border: #26334d;
+      --accent: #60a5fa;
+      --accent-soft: #172a4d;
+      --official-bg: #0f2f27;
+      --official-text: #5eead4;
+      --media-bg: #1f2447;
+      --media-text: #a5b4fc;
+      --warn-bg: #2a210f;
+      --warn-border: #6b521a;
+      --warn-text: #fcd34d;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Heebo", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text .subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover { background: var(--surface-alt); }
+    .icon-btn:active { transform: scale(0.97); }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .date-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .date-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+      flex: 1;
+    }
+
+    .date-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .date-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .summary-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .summary-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .summary-text {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat .val {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .stat .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .time-badge {
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-alt);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .tag-cat {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-official {
+      background: var(--official-bg);
+      color: var(--official-text);
+    }
+
+    .tag-media {
+      background: var(--media-bg);
+      color: var(--media-text);
+    }
+
+    .item-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .item-summary {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 13px;
+    }
+
+    .source-name {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .source-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .source-link:hover { text-decoration: underline; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    dialog {
+      max-width: 560px;
+      width: calc(100% - 32px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    dialog h3 { margin-top: 0; font-size: 19px; }
+    dialog ol { padding-right: 20px; margin: 12px 0; }
+    dialog li { margin-bottom: 8px; font-size: 14.5px; }
+    dialog code {
+      background: var(--surface-alt);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    @media (max-width: 600px) {
+      .stats-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .stat .val { font-size: 19px; }
+      .brand-text h1 { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">רמ</div>
+        <div class="brand-text">
+          <h1>מעקב יומי — ראש הממשלה</h1>
+          <div class="subtitle">
+            <span class="dot-live"></span>
+            <span id="statusLabel">טוען נתונים...</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="setupBtn" type="button">חיבור חינמי לרשת</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="החלפת מצב תצוגה">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      <span>ℹ️</span>
+      <span>
+        <strong>שקיפות מלאה:</strong> הכלי מציג רק פעילות <strong>פומבית ומדווחת</strong> (הודעות רשמיות של משרד רה"מ ודיווחים מ-RSS חדשותי) ואינו משקף יומן רשמי מלא של הלשכה.
+      </span>
+    </div>
+
+    <section class="card date-bar" aria-label="בחירת תאריך">
+      <div class="date-pills" id="datePills"></div>
+    </section>
+
+    <section class="card" id="summaryCard">
+      <div class="summary-header">
+        <h2 id="summaryTitle">—</h2>
+        <span class="summary-meta" id="updatedMeta"></span>
+      </div>
+      <p class="summary-text" id="summaryText"></p>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="val" id="statTotal">0</div>
+          <div class="lbl">דיווחים ביום זה</div>
+        </div>
+        <div class="stat">
+          <div class="val" id="statOfficial">0</div>
+          <div class="lbl">הודעות רשמיות</div>
+        </div>
+        <div class="stat">
+          <div class="val" id="statMedia">0</div>
+          <div class="lbl">דיווחי תקשורת</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input class="search-input" id="searchInput" type="search" placeholder="חיפוש חופשי באירועי היום (למשל: סוריה, ביטחון, טראמפ, הירש)..." />
+      <div class="cat-pills" id="catPills"></div>
+    </section>
+
+    <section class="timeline" id="timeline" aria-live="polite"></section>
+  </main>
+
+  <dialog id="setupDialog">
+    <h3>איך מפעילים עדכון אוטומטי חינמי (0₪)?</h3>
+    <p style="font-size:14px; color:var(--text-muted); margin-top:0;">
+      המערכת בנויה לעבוד בלי שרת בתשלום — על תשתית GitHub Pages + GitHub Actions החינמית.
+    </p>
+    <ol>
+      <li>פתחו ריפו ציבורי (Public) חינמי ב-<strong>GitHub</strong> והעלו את קבצי ה-ZIP (כולל התיקייה <code>.github</code>).</li>
+      <li>ב-<strong>Settings → Pages</strong> בחרו <code>Deploy from a branch</code>, ענף <code>main</code> ותיקייה <code>/</code>.</li>
+      <li>ב-<strong>Settings → Actions → General</strong> אפשרו <code>Read and write permissions</code>.</li>
+      <li>הריצו ידנית פעם אחת את <strong>Update PM Daily Tracker</strong> בלשונית Actions — מעכשיו זה יתעדכן לבד 4 פעמים ביום.</li>
+      <li>אופציונלי: הוסיפו Secret בשם <code>GEMINI_API_KEY</code> (מ-Google AI Studio החינמי) לסיכום AI יומי אוטומטי.</li>
+    </ol>
+    <form method="dialog" style="text-align:left; margin-top:14px;">
+      <button class="icon-btn" type="submit">סגירה</button>
+    </form>
+  </dialog>
+
+  <script id="seed-data" type="application/json">
+  {
+    "pm_name": "גדי איזנקוט",
+    "pm_role": "ראש הממשלה",
+    "days": {
+      "2026-12-30": {
+        "date": "2026-12-30",
+        "pm_name": "גדי איזנקוט",
+        "pm_role": "ראש הממשלה",
+        "updated_at": "2026-12-30T21:45:00+02:00",
+        "summary_mode": "ai",
+        "summary": "יום שהתמקד בביטחון פנים ומדיניות חוץ: ראש הממשלה גדי איזנקוט ביקר במשרד לביטחון הפנים והכריז כי יניח תפיסת ביטחון לאומי חדשה בתוך 140 יום. במקביל, לשכתו הכחישה דיווחים זרים על מגעים לגבי פריסת הכוחות בגבול סוריה, ועלה דיווח על סוגיית מעון ראש הממשלה הזמני.",
+        "count": 3,
+        "items": [
+          {
+            "id": "eisenkot-20261230-2",
+            "title": "סוגיית מעון ראש הממשלה הזמני: דרישה לפינוי",
+            "summary": "על פי דיווח בכאן חדשות, ראש הממשלה גדי איזנקוט דורש מראש האופוזיציה בנימין נתניהו להתפנות ממעון ראש הממשלה הזמני.",
+            "source": "כאן חדשות",
+            "url": "https://www.kan.org.il/content/kan-news/politic/1135584/",
+            "published_at": "2026-12-30T19:30:00+02:00",
+            "date": "2026-12-30",
+            "time": "19:30",
+            "category": "פוליטי/קואליציה",
+            "confidence": "דיווח תקשורתי"
+          },
+          {
+            "id": "eisenkot-20261230-1",
+            "title": "ביקור במשרד לביטחון הפנים והכרזה על גיבוש תפיסת ביטחון לאומי חדשה",
+            "summary": "איזנקוט ביקר במשרד לביטחון הפנים לצד השר יאיר גולן, מפכ\"ל המשטרה דני לוי ונציב כבאות והצלה אייל כספי, והצהיר כי בעוד 140 יום יניח על שולחן הממשלה מסמך של תפיסת ביטחון לאומי חדשה.",
+            "source": "כאן 11 / וואלה / זמן ישראל",
+            "url": "https://www.walla.co.il/news/israel/383968698",
+            "published_at": "2026-12-30T19:00:00+02:00",
+            "date": "2026-12-30",
+            "time": "19:00",
+            "category": "סיורים/ביקורים",
+            "confidence": "דיווח תקשורתי"
+          },
+          {
+            "id": "eisenkot-20261230-3",
+            "title": "הבהרת לשכת רה\"מ: אין שיח לגבי פריסת הכוחות בגבול סוריה",
+            "summary": "לשכת ראש הממשלה הכחישה דיווחים זרים על מגעים לשינוי פריסת הכוחות והסדרי הביטחון בגבול סוריה, ומסרה כי מאז הקמת הממשלה החדשה לא התקיים ולא מתקיים שיח בנושא.",
+            "source": "N12 / מאקו",
+            "url": "https://www.mako.co.il/news-military/2026_q4/Article-9b20373e486c2a1034.htm",
+            "published_at": "2026-12-30T02:50:00+02:00",
+            "date": "2026-12-30",
+            "time": "02:50",
+            "category": "בטחוני/מדיני",
+            "confidence": "דיווח תקשורתי"
+          }
+        ]
+      },
+      "2026-12-29": {
+        "date": "2026-12-29",
+        "pm_name": "גדי איזנקוט",
+        "pm_role": "ראש הממשלה",
+        "updated_at": "2026-12-30T21:45:00+02:00",
+        "summary_mode": "ai",
+        "summary": "ראש הממשלה נפגש לשיחת עבודה וסיכום תפקיד עם מתאם השבויים והנעדרים במשרד ראש הממשלה, תת-אלוף (במיל') גל הירש.",
+        "count": 1,
+        "items": [
+          {
+            "id": "eisenkot-20261229-1",
+            "title": "פגישת עבודה וסיכום תפקיד עם מתאם השבויים והנעדרים גל הירש",
+            "summary": "ראש הממשלה גדי איזנקוט נפגש עם תא\"ל (במיל') גל הירש לסיכום תפקידו, הודה לו על פועלו ותרומתו לביטחון המדינה ואיחל לו הצלחה בהמשך דרכו.",
+            "source": "משרד ראש הממשלה (gov.il)",
+            "url": "https://www.gov.il/he/departments/news/spoke-hirsch291226",
+            "published_at": "2026-12-29T21:40:00+02:00",
+            "date": "2026-12-29",
+            "time": "21:40",
+            "category": "בטחוני/מדיני",
+            "confidence": "רשמי"
+          }
+        ]
+      },
+      "2026-12-27": {
+        "date": "2026-12-27",
+        "pm_name": "גדי איזנקוט",
+        "pm_role": "ראש הממשלה",
+        "updated_at": "2026-12-30T21:45:00+02:00",
+        "summary_mode": "ai",
+        "summary": "ראש הממשלה קיים פגישת עבודה עם השר לביטחון הפנים יאיר גולן לקראת דיון המל\"ל בנושא האלימות וההסתה בחברה הישראלית.",
+        "count": 1,
+        "items": [
+          {
+            "id": "eisenkot-20261227-1",
+            "title": "פגישת עבודה עם השר לביטחון הפנים יאיר גולן",
+            "summary": "השניים דנו בהיערכות לקראת דיון בהובלת המל\"ל בנושא האלימות וההסתה בחברה הישראלית, הבטחת חופש המחאה ושמירה על הסדר הציבורי ואכיפת החוק.",
+            "source": "משרד ראש הממשלה (gov.il)",
+            "url": "https://www.gov.il/he/pages/event-yaigolan271226",
+            "published_at": "2026-12-27T17:00:00+02:00",
+            "date": "2026-12-27",
+            "time": "17:00",
+            "category": "כלכלה/חברה",
+            "confidence": "רשמי"
+          }
+        ]
+      },
+      "2026-12-23": {
+        "date": "2026-12-23",
+        "pm_name": "גדי איזנקוט",
+        "pm_role": "ראש הממשלה",
+        "updated_at": "2026-12-30T21:45:00+02:00",
+        "summary_mode": "ai",
+        "summary": "פגישה מדינית עם נשיא ארה\"ב דונלד טראמפ במאר א-לאגו, פלורידה.",
+        "count": 1,
+        "items": [
+          {
+            "id": "eisenkot-20261223-1",
+            "title": "פגישה עם נשיא ארה\"ב דונלד טראמפ במאר א-לאגו",
+            "summary": "משרד ראש הממשלה פרסם הודעה רשמית על פגישתו של ראש הממשלה איזנקוט עם נשיא ארה\"ב דונלד טראמפ בפלורידה.",
+            "source": "משרד ראש הממשלה (gov.il)",
+            "url": "https://www.gov.il/he/departments/news/event-meettrump231226",
+            "published_at": "2026-12-23T18:00:00+02:00",
+            "date": "2026-12-23",
+            "time": "18:00",
+            "category": "בטחוני/מדיני",
+            "confidence": "רשמי"
+          }
+        ]
+      }
+    }
+  }
+  </script>
+
+  <script>
+    const seed = JSON.parse(document.getElementById("seed-data").textContent);
+    const state = {
+      liveMode: false,
+      dates: [],
+      cache: {},
+      selectedDate: null,
+      selectedCategory: "הכל",
+      searchQuery: ""
+    };
+
+    const elStatus = document.getElementById("statusLabel");
+    const elDatePills = document.getElementById("datePills");
+    const elCatPills = document.getElementById("catPills");
+    const elTimeline = document.getElementById("timeline");
+    const elSearch = document.getElementById("searchInput");
+
+    function formatHebrewDate(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("he-IL", { weekday: "short", day: "numeric", month: "long", year: "numeric" });
+    }
+
+    function shortHebrewDate(isoDate) {
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("he-IL", { day: "numeric", month: "short" });
+    }
+
+    async function init() {
+      const savedTheme = localStorage.getItem("pm_theme");
+      if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+
+      try {
+        const res = await fetch("data/index.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("no remote index");
+        const indexData = await res.json();
+        state.liveMode = true;
+        state.dates = (indexData.dates || []).map(d => d.date);
+        elStatus.textContent = `מחובר לנתונים חיים · ${indexData.pm_name || seed.pm_name}`;
+      } catch {
+        state.liveMode = false;
+        state.dates = Object.keys(seed.days).sort().reverse();
+        state.cache = { ...seed.days };
+        elStatus.textContent = `תמונת מצב מוטמעת · ${seed.pm_name}`;
+      }
+
+      if (state.dates.length) {
+        await selectDate(state.dates[0]);
+      }
+      renderDatePills();
+    }
+
+    async function loadDay(dateStr) {
+      if (state.cache[dateStr]) return state.cache[dateStr];
+      if (!state.liveMode) return null;
+      try {
+        const res = await fetch(`data/${dateStr}.json`, { cache: "no-store" });
+        if (!res.ok) throw new Error("not found");
+        const data = await res.json();
+        state.cache[dateStr] = data;
+        return data;
+      } catch {
+        return null;
+      }
+    }
+
+    async function selectDate(dateStr) {
+      state.selectedDate = dateStr;
+      state.selectedCategory = "הכל";
+      renderDatePills();
+      const dayData = await loadDay(dateStr);
+      renderDay(dayData);
+    }
+
+    function renderDatePills() {
+      elDatePills.innerHTML = "";
+      state.dates.forEach((d, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "date-pill" + (d === state.selectedDate ? " active" : "");
+        btn.textContent = idx === 0 && d === "2026-12-30" ? `${shortHebrewDate(d)} (היום)` : shortHebrewDate(d);
+        btn.onclick = () => selectDate(d);
+        elDatePills.appendChild(btn);
+      });
+    }
+
+    function renderDay(dayData) {
+      if (!dayData) {
+        elTimeline.innerHTML = `<div class="empty-state">לא נמצאו נתונים ליום זה.</div>`;
+        return;
+      }
+      const items = dayData.items || [];
+      const officialCount = items.filter(i => i.confidence === "רשמי").length;
+      const mediaCount = items.length - officialCount;
+
+      document.getElementById("summaryTitle").textContent = `${dayData.pm_name || seed.pm_name} — ${formatHebrewDate(dayData.date)}`;
+      document.getElementById("updatedMeta").textContent = dayData.summary_mode === "ai" ? "סיכום ערוך / AI" : "סיכום אוטומטי";
+      document.getElementById("summaryText").textContent = dayData.summary || "";
+      document.getElementById("statTotal").textContent = items.length;
+      document.getElementById("statOfficial").textContent = officialCount;
+      document.getElementById("statMedia").textContent = mediaCount;
+
+      const cats = ["הכל", ...new Set(items.map(i => i.category))];
+      elCatPills.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-pill" + (cat === state.selectedCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          state.selectedCategory = cat;
+          renderDay(dayData);
+        };
+        elCatPills.appendChild(btn);
+      });
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = items.filter(it => {
+        const catOk = state.selectedCategory === "הכל" || it.category === state.selectedCategory;
+        const textOk = !q || `${it.title} ${it.summary} ${it.source} ${it.category}`.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      if (!filtered.length) {
+        elTimeline.innerHTML = `<div class="empty-state">אין פריטים התואמים לסינון שבחרת.</div>`;
+        return;
+      }
+
+      elTimeline.innerHTML = filtered.map(it => {
+        const isOfficial = it.confidence === "רשמי";
+        return `
+          <article class="item-card">
+            <div class="item-top">
+              <span class="time-badge">${it.time || ""}</span>
+              <span class="tag tag-cat">${it.category}</span>
+              <span class="tag ${isOfficial ? "tag-official" : "tag-media"}">${it.confidence}</span>
+            </div>
+            <h3 class="item-title">${escapeHtml(it.title)}</h3>
+            ${it.summary ? `<p class="item-summary">${escapeHtml(it.summary)}</p>` : ""}
+            <div class="item-footer">
+              <span class="source-name">מקור: ${escapeHtml(it.source)}</span>
+              <a class="source-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer">לדיווח המלא ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    elSearch.addEventListener("input", async (e) => {
+      state.searchQuery = e.target.value;
+      const dayData = await loadDay(state.selectedDate);
+      renderDay(dayData);
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const curr = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", curr);
+      localStorage.setItem("pm_theme", curr);
+      document.getElementById("themeBtn").textContent = curr === "dark" ? "☀️" : "🌙";
+    });
+
+    document.getElementById("setupBtn").addEventListener("click", () => {
+      document.getElementById("setupDialog").showModal();
+    });
+
+    init();
+  </script>
+</body>
+</html>
