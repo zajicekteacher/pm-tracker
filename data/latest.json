@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-31",
+  "pm_name": "גדי איזנקוט",
+  "pm_role": "ראש הממשלה",
+  "updated_at": "2026-12-31T01:25:06.340670+02:00",
+  "summary_mode": "auto",
+  "summary": "נמצאו 3 עדכונים פומביים על פעילות ראש הממשלה גדי איזנקוט בתאריך 2026-12-31. עיקרי התחומים שדווחו: ממשלה/חקיקה (1), פוליטי/קואליציה (1), תקשורת/הצהרות (1).",
+  "count": 3,
+  "items": [
+    {
+      "id": "6f4cd793af5a",
+      "title": "אני התאמצתי להבין את הכאב שלכם, עכשיו תורכם",
+      "summary": "אני פונה לראש הממשלה איזנקוט, לשרים, לחברי הכנסת. תקשיבו לנו. ואז, תשאלו את עצמכם מה עושים כדי שתקום ממשלה ציונית",
+      "source": "Ynet מבזקים",
+      "url": "https://www.ynet.co.il/news/article/yokra15007262",
+      "published_at": "2026-12-31T00:03:00+02:00",
+      "date": "2026-12-31",
+      "time": "00:03",
+      "category": "ממשלה/חקיקה",
+      "confidence": "דיווח תקשורתי"
+    },
+    {
+      "id": "babba8d9fa44",
+      "title": "מאבק ברמה של הטרלה לאומית",
+      "summary": "נתניהו רוצה שנלך לאיבוד במבוך העובדות, ואין אצלו תחום חשוב מכדי לזהם אותו בסילופים. לאיזנקוט אסור להרפות ממלאכת הזמת השמועות",
+      "source": "Ynet מבזקים",
+      "url": "https://www.ynet.co.il/news/article/yokra15007427",
+      "published_at": "2026-12-31T00:03:00+02:00",
+      "date": "2026-12-31",
+      "time": "00:03",
+      "category": "פוליטי/קואליציה",
+      "confidence": "דיווח תקשורתי"
+    },
+    {
+      "id": "6f19178bc422",
+      "title": "איזנקוט טעית. החלף את זיני",
+      "summary": "איזנקוט טעית. החלף את זיני &nbsp;&nbsp; הארץ",
+      "source": "הארץ",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNcHBjbUhJQ2dreEQzTmIxSENYUmx6MEx1UHhGcXlxdEdkeGtpTEkxaHhKcTNNbVc5TDBtbDEyTldfTUxOWExtWG5QWnNOTGdydmVfOXFvSDRveFh5VDB4c2FKa0JBVjZmYy1NU1hMUklLRmFEYVVaUHR1eWE3Tm5rNm9XT1hEQXpUT2l1dHFqNHVEczAwTFZsT1F4MnkwZzJLaWp5OFh3Q1BiaGo1OXIwVDRLRmt0UTlYTHl3Xw?oc=5",
+      "published_at": "2026-12-31T00:01:00+02:00",
+      "date": "2026-12-31",
+      "time": "00:01",
+      "category": "תקשורת/הצהרות",
+      "confidence": "דיווח תקשורתי"
+    }
+  ]
+}
