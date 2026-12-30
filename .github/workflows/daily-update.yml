@@ -1,0 +1,44 @@
+name: Update PM Daily Tracker
+
+on:
+  schedule:
+    - cron: '0 5,10,14,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Fetch latest public updates
+        env:
+          PM_NAME: "גדי איזנקוט"
+          PM_ROLE_LABEL: "ראש הממשלה"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p scripts data
+          cp -f fetch_updates.py scripts/fetch_updates.py
+          cp -n 20*.json index.json latest.json data/ 2>/dev/null || true
+          python scripts/fetch_updates.py
+          rm -rf scripts
+      - name: Commit & push updated data
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/
+          if git diff --staged --quiet; then
+            echo "No new updates to commit."
+          else
+            git commit -m "chore: update PM tracker data ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
