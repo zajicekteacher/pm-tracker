@@ -2,10 +2,10 @@
   "date": "2026-12-29",
   "pm_name": "גדי איזנקוט",
   "pm_role": "ראש הממשלה",
-  "updated_at": "2026-12-31T01:25:06.339781+02:00",
+  "updated_at": "2026-12-31T14:49:03.421209+02:00",
   "summary_mode": "auto",
-  "summary": "נמצאו 8 עדכונים פומביים על פעילות ראש הממשלה גדי איזנקוט בתאריך 2026-12-29. עיקרי התחומים שדווחו: פוליטי/קואליציה (4), בטחוני/מדיני (3), תקשורת/הצהרות (1).",
-  "count": 8,
+  "summary": "נמצאו 9 עדכונים פומביים על פעילות ראש הממשלה גדי איזנקוט בתאריך 2026-12-29. עיקרי התחומים שדווחו: פוליטי/קואליציה (5), בטחוני/מדיני (3), תקשורת/הצהרות (1).",
+  "count": 9,
   "items": [
     {
       "id": "b54ffd7aa8f1",
@@ -30,6 +30,18 @@
       "time": "21:40",
       "category": "בטחוני/מדיני",
       "confidence": "רשמי"
+    },
+    {
+      "id": "31881d764ab3",
+      "title": "נתניהו פנה לאיזנקוט בבקשה חריגה; כך הוא השיב",
+      "summary": "נתניהו פנה לאיזנקוט בבקשה חריגה; כך הוא השיב &nbsp;&nbsp; סרוגים",
+      "source": "סרוגים",
+      "url": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxQT3ZtMG1VdmEtQmxDVHUxRktpQmxoVGZHVVlzWlQ5bVQ3ZGhZN3BJNE5xa05iaVR5Yjg2cE1DaTdWdTNrTmtJTC1FWU53MmdnTWUyUDNvLU04M2FYMjExQ0dmX194dXp6N3JVMjhmM1Rvb0lmMlZhSUJSQy1BNDJER1lDVjJhWEloMnE3ajFQd3B3VXNTNFZ0Sk1nWWN0aDRydEp3U1JJc1FpZEZDZUlPZG9lUlRDaXpfdkNLVV9UaXd5aDZYRHFQMWtoTWptTVFPMTVOMzVYWm1SLWFGcEpYQ3hwTDZFbDd6X1lLY19tdy03b0xxVnVpRHhralpWTnZvNmNaXy1MTU1Hb1lGUmJaMGx6OGpYaks3MmhtZWZGUmRRa0w4T09ZVk1pTFJfYnJpU3VEY3VPVlhEZ2lQQjg3SzBXaklOd2U3QWJ3NWNlcGNzQms?oc=5",
+      "published_at": "2026-12-29T20:36:56+02:00",
+      "date": "2026-12-29",
+      "time": "20:36",
+      "category": "פוליטי/קואליציה",
+      "confidence": "דיווח תקשורתי"
     },
     {
       "id": "d2981e36fedd",
