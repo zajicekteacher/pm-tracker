@@ -2,11 +2,23 @@
   "date": "2026-12-27",
   "pm_name": "גדי איזנקוט",
   "pm_role": "ראש הממשלה",
-  "updated_at": "2026-12-31T14:49:03.420408+02:00",
+  "updated_at": "2026-12-31T22:45:06.155491+02:00",
   "summary_mode": "auto",
-  "summary": "נמצאו 14 עדכונים פומביים על פעילות ראש הממשלה גדי איזנקוט בתאריך 2026-12-27. עיקרי התחומים שדווחו: ממשלה/חקיקה (8), בטחוני/מדיני (3), כלכלה/חברה (2).",
-  "count": 14,
+  "summary": "נמצאו 15 עדכונים פומביים על פעילות ראש הממשלה גדי איזנקוט בתאריך 2026-12-27. עיקרי התחומים שדווחו: ממשלה/חקיקה (8), בטחוני/מדיני (4), כלכלה/חברה (2).",
+  "count": 15,
   "items": [
+    {
+      "id": "c64c157f24f4",
+      "title": "ראש הממשלה איזנקוט קיים פגישת עבודה עם השר לביטחון הפנים יאיר גולן",
+      "summary": "ראש הממשלה איזנקוט קיים פגישת עבודה עם השר לביטחון הפנים יאיר גולן &nbsp;&nbsp; GOV.IL",
+      "source": "GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBfaHNkVVJsN1pnRC1ObDRGOW1hV0lhbTQyNTBHTDRnUGlDZUdRMG5NQ2hfdmctMXpHOW94MTJCaWNvMnlHZ194bDgwWC1Yc2ZFOHMxbGNJQ3ZSbV9S?oc=5",
+      "published_at": "2026-12-27T20:24:56+02:00",
+      "date": "2026-12-27",
+      "time": "20:24",
+      "category": "בטחוני/מדיני",
+      "confidence": "דיווח תקשורתי"
+    },
     {
       "id": "053cc7f9de0e",
       "title": "איזנקוט בפתח ישיבת הממשלה אחרי ליל קפלן הבטיח יד קשה כלפי אלימות, והמל\"ל מתכנס הערב לדיון",
@@ -44,14 +56,14 @@
       "confidence": "דיווח תקשורתי"
     },
     {
-      "id": "c64c157f24f4",
-      "title": "ראש הממשלה איזנקוט קיים פגישת עבודה עם השר לביטחון הפנים יאיר גולן",
-      "summary": "ראש הממשלה איזנקוט קיים פגישת עבודה עם השר לביטחון הפנים יאיר גולן &nbsp;&nbsp; GOV.IL",
-      "source": "GOV.IL",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBfaHNkVVJsN1pnRC1ObDRGOW1hV0lhbTQyNTBHTDRnUGlDZUdRMG5NQ2hfdmctMXpHOW94MTJCaWNvMnlHZ194bDgwWC1Yc2ZFOHMxbGNJQ3ZSbV9S?oc=5",
-      "published_at": "2026-12-27T15:46:45+02:00",
+      "id": "d22b80d3dccb",
+      "title": "הותר לפרסום: ראש הממשלה איזנקוט הוא קורבן האיום שהוביל למעצר השב\"כ",
+      "summary": "הותר לפרסום: ראש הממשלה איזנקוט הוא קורבן האיום שהוביל למעצר השב\"כ &nbsp;&nbsp; כיכר השבת",
+      "source": "כיכר השבת",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBEU0dhRFBqcHJJWEJSdzFxQUZMbTI5M25qQ1JIQkJSYldoQXN1NlVma2NFMkxlWmdpZ3VpZ01zbnVEYkl0cV9BaEwzRDhtRXlqY2U3dlZ0d2R2YUEzVXJucE5hRGtNakRfQWc?oc=5",
+      "published_at": "2026-12-27T15:29:05+02:00",
       "date": "2026-12-27",
-      "time": "15:46",
+      "time": "15:29",
       "category": "בטחוני/מדיני",
       "confidence": "דיווח תקשורתי"
     },
