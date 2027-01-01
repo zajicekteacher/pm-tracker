@@ -2,7 +2,7 @@
   "date": "2026-12-30",
   "pm_name": "גדי איזנקוט",
   "pm_role": "ראש הממשלה",
-  "updated_at": "2027-01-01T15:19:14.580268+02:00",
+  "updated_at": "2027-01-01T23:05:53.046284+02:00",
   "summary_mode": "auto",
   "summary": "נמצאו 33 עדכונים פומביים על פעילות ראש הממשלה גדי איזנקוט בתאריך 2026-12-30. עיקרי התחומים שדווחו: בטחוני/מדיני (12), פוליטי/קואליציה (9), ממשלה/חקיקה (5).",
   "count": 33,
@@ -320,6 +320,18 @@
       "confidence": "דיווח תקשורתי"
     },
     {
+      "id": "754b047677b0",
+      "title": "ראש הממשלה איזנקוט קיים ביקור ודיון העמקה עם ראש שירות הביטחון הכללי במטה השב\"כ",
+      "summary": "ראש הממשלה איזנקוט קיים ביקור ודיון העמקה עם ראש שירות הביטחון הכללי במטה השב\"כ &nbsp;&nbsp; GOV.IL",
+      "source": "GOV.IL",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1SjRiLVhJaWN0UzVDUUNkMEU1QXNBeDB0ZjlqVFJESFN1ajl0ZnMxb2VwakRQbHlSTU80Z1p4N1ViWVRkbS1jNVlEWTNuYlJrYlZsRDc4M3pOUQ?oc=5",
+      "published_at": "2026-12-30T06:52:09+02:00",
+      "date": "2026-12-30",
+      "time": "06:52",
+      "category": "בטחוני/מדיני",
+      "confidence": "דיווח תקשורתי"
+    },
+    {
       "id": "2477fd515b03",
       "title": "דיווח ערבי | מקורות אמריקניים: איזנקוט הביע נכונות לנסיגה חלקית מסוריה",
       "summary": "דיווח ערבי | מקורות אמריקניים: איזנקוט הביע נכונות לנסיגה חלקית מסוריה &nbsp;&nbsp; C14",
@@ -376,18 +388,6 @@
       "published_at": "2026-12-30T02:50:00+02:00",
       "date": "2026-12-30",
       "time": "02:50",
-      "category": "בטחוני/מדיני",
-      "confidence": "דיווח תקשורתי"
-    },
-    {
-      "id": "754b047677b0",
-      "title": "ראש הממשלה איזנקוט קיים ביקור ודיון העמקה עם ראש שירות הביטחון הכללי במטה השב\"כ",
-      "summary": "ראש הממשלה איזנקוט קיים ביקור ודיון העמקה עם ראש שירות הביטחון הכללי במטה השב\"כ &nbsp;&nbsp; GOV.IL",
-      "source": "GOV.IL",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1SjRiLVhJaWN0UzVDUUNkMEU1QXNBeDB0ZjlqVFJESFN1ajl0ZnMxb2VwakRQbHlSTU80Z1p4N1ViWVRkbS1jNVlEWTNuYlJrYlZsRDc4M3pOUQ?oc=5",
-      "published_at": "2026-12-30T01:17:34+02:00",
-      "date": "2026-12-30",
-      "time": "01:17",
       "category": "בטחוני/מדיני",
       "confidence": "דיווח תקשורתי"
     },
